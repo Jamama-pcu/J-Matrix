@@ -29,12 +29,55 @@
     </div>
 
     <div id="app-interface">
-        <h2>Dashboard</h2>
-        <p>Logged in as: <strong id="user-display-email"></strong></p>
-        <button id="btn-logout" class="logout-btn">Logout</button>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>J-Matrix Portal</h2>
+            <div>
+                <span id="user-display-email" style="font-size: 14px; margin-right: 10px; color: #555;"></span>
+                <button id="btn-logout" class="logout-btn" style="width: auto; padding: 6px 12px; font-size: 14px;">Logout</button>
+            </div>
+        </div>
         <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
         
-        <h3>Daily Sales Tracker coming soon...</h3>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 250px;">
+                <div class="card" style="box-shadow: none; border: 1px solid #ddd; margin-bottom: 20px; text-align: left; padding: 15px;">
+                    <h3 style="margin-top:0;">📦 Add New Part to Stock</h3>
+                    <form id="part-form">
+                        <input type="text" id="part-name" placeholder="Part Name (e.g., iPhone 13 LCD)" required>
+                        <input type="text" id="part-category" placeholder="Category (e.g., LCD, Battery)" required>
+                        <input type="number" id="part-qty" placeholder="Initial Stock Quantity" required min="0">
+                        <button type="submit" style="background-color: #28a745;">Add Item</button>
+                    </form>
+                </div>
+
+                <div class="card" style="box-shadow: none; border: 1px solid #ddd; text-align: left; padding: 15px;">
+                    <h3 style="margin-top:0;">💸 Record Daily Sale / Used Part</h3>
+                    <form id="sales-form">
+                        <select id="sale-part-select" required>
+                            <option value="">-- Select Component --</option>
+                        </select>
+                        <input type="number" id="sale-qty" placeholder="Quantity Used/Sold" required min="1">
+                        <input type="number" id="sale-price" placeholder="Total Sale Price ($)" required min="0">
+                        <button type="submit" style="background-color: #ffc107; color: #333;">Record Sale</button>
+                    </form>
+                </div>
+            </div>
+
+            <div style="flex: 1.5; min-width: 300px; text-align: left;">
+                <h3>📊 Live Inventory Stock Levels</h3>
+                <table style="width:100%; border-collapse: collapse; background: white;">
+                    <thead>
+                        <tr style="background: #eee; text-align: left;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">Part Name</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">Category</th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">In Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 
     <script type="module" src="/app.js"></script>
