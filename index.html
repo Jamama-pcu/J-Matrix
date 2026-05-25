@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J-Matrix Inventory</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; padding: 40px; display: flex; justify-content: center; align-items: center; min-height: 80vh; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
+        h2 { color: #333; margin-bottom: 20px; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        button { width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; transition: background 0.2s; }
+        button:hover { background-color: #0056b3; }
+        #app-interface { display: none; width: 100%; max-width: 600px; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .logout-btn { background-color: #dc3545; margin-top: 10px; }
+        .logout-btn:hover { background-color: #c82333; }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen" class="card">
+        <h2>J-Matrix Portal</h2>
+        <p style="color: #666; font-size: 14px;">Authorized Personnel Only</p>
+        <form id="login-form">
+            <input type="email" id="login-email" placeholder="Enter Email Address" required>
+            <input type="password" id="login-password" placeholder="Enter Password" required>
+            <button type="submit">Sign In</button>
+        </form>
+    </div>
+
+    <div id="app-interface">
+        <h2>Dashboard</h2>
+        <p>Logged in as: <strong id="user-display-email"></strong></p>
+        <button id="btn-logout" class="logout-btn">Logout</button>
+        <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+        
+        <h3>Daily Sales Tracker coming soon...</h3>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+</body>
+</html>
